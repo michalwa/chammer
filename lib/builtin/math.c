@@ -36,6 +36,24 @@ static HValue div_call(const void *data, const HValue *args, Machine *m) {
     return hvalue_make_int(args[0].v_int / args[1].v_int);
 }
 
+static HValue lt_call(const void *data, const HValue *args, Machine *m) {
+    (void)data, (void)m;
+
+    if (args[0].type != V_INT || args[1].type != V_INT)
+        panic("(<) currently only supports integer arguments");
+
+    return hvalue_make_bool(args[0].v_int < args[1].v_int);
+}
+
+static HValue gt_call(const void *data, const HValue *args, Machine *m) {
+    (void)data, (void)m;
+
+    if (args[0].type != V_INT || args[1].type != V_INT)
+        panic("(>) currently only supports integer arguments");
+
+    return hvalue_make_bool(args[0].v_int > args[1].v_int);
+}
+
 hnative_meta HNATIVE_META_ADD = {
     .name = "+",
     .argc = 2,
@@ -60,6 +78,18 @@ hnative_meta HNATIVE_META_DIV = {
     .call = div_call,
 };
 
+hnative_meta HNATIVE_META_LT = {
+    .name = "<",
+    .argc = 2,
+    .call = lt_call,
+};
+
+hnative_meta HNATIVE_META_GT = {
+    .name = ">",
+    .argc = 2,
+    .call = gt_call,
+};
+
 HValue hnative_make_add(void) {
     return hvalue_make_native(&HNATIVE_META_ADD, NULL);
 }
@@ -74,4 +104,12 @@ HValue hnative_make_mul(void) {
 
 HValue hnative_make_div(void) {
     return hvalue_make_native(&HNATIVE_META_DIV, NULL);
+}
+
+HValue hnative_make_lt(void) {
+    return hvalue_make_native(&HNATIVE_META_LT, NULL);
+}
+
+HValue hnative_make_gt(void) {
+    return hvalue_make_native(&HNATIVE_META_GT, NULL);
 }

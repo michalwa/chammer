@@ -8,7 +8,7 @@
     "adapter": "CodeLLDB",
     "request": "launch",
     "program": "bin/hammer-debug",
-    "args": ["examples/rec.ham"],
+    "args": ["examples/aoc-2026-01.ham"],
     "build": {
       "command": "make",
       "args": ["bin/hammer-debug"],

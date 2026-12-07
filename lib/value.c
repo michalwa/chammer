@@ -442,9 +442,23 @@ HValue hvalue_make_cons(HValue head, HValue tail) {
 }
 
 static void hcons_free(HCons *cons) {
-    hvalue_drop(cons->head);
-    hvalue_drop(cons->tail);
-    free(cons);
+    const HCons *tail;
+
+    while (1) {
+        hvalue_drop(cons->head);
+
+        // Tail recursion optimization
+        if (hvalue_is_uniq(&cons->tail) && hvalue_get_cons(&cons->tail, &tail)) {
+            free(cons);
+            cons = (HCons *)tail;
+        } else {
+            // This branch should usually only run for the final nil tail,
+            // unless the list is malformed
+            hvalue_drop(cons->tail);
+            free(cons);
+            break;
+        }
+    }
 }
 
 static HValue hcons_clone(const HCons *cons) {
@@ -622,6 +636,7 @@ static HValue hnative_clone(const HNative *native) {
 
     for (size_t i = 0; i < native->args_len; i++)
         clone.v_native->args[i] = hvalue_ref(&native->args[i]);
+    clone.v_native->args_len = native->args_len;
 
     return clone;
 }
