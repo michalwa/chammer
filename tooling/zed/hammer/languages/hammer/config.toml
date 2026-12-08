@@ -1,0 +1,5 @@
+name = "Hammer"
+grammar = "hammer"
+path_suffixes = ["ham"]
+line_comments = ["-- "]
+tab_size = 2
