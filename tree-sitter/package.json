@@ -1,0 +1,46 @@
+{
+  "name": "tree-sitter-hammer",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for Hammer",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/michalwa/chammer.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "michalwa",
+    "email": "michalwa2003@gmail.com",
+    "url": "https://github.com/michalwa"
+  },
+  "main": "bindings/node",
+  "types": "bindings/node",
+  "keywords": [
+    "incremental",
+    "parsing",
+    "tree-sitter",
+    "hammer"
+  ],
+  "files": [
+    "grammar.js",
+    "tree-sitter.json",
+    "queries/*",
+    "src/**"
+  ],
+  "devDependencies": {
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.2"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.25.0"
+  },
+  "peerDependenciesMeta": {
+    "tree-sitter": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "prestart": "tree-sitter build --wasm",
+    "start": "tree-sitter playground"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "hammer",
+      "camelcase": "Hammer",
+      "title": "Hammer",
+      "scope": "source.hammer",
+      "file-types": [
+        "ham"
+      ],
+      "injection-regex": "^hammer$",
+      "class-name": "TreeSitterHammer"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for Hammer",
+    "authors": [
+      {
+        "name": "michalwa",
+        "email": "michalwa2003@gmail.com",
+        "url": "https://github.com/michalwa"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/michalwa/chammer"
+    }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "java": false,
+    "node": true,
+    "python": false,
+    "rust": false,
+    "swift": false,
+    "zig": false
+  }
+}

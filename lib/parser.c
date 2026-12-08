@@ -224,7 +224,7 @@ parse_result parse_bind(Parser *p, token *ts) {
     node *lhs, *rhs;
 
     THEN_TOKEN_(f, T_LET);
-    THEN_V(f, lhs, parse_pattern, PAT_ALL);
+    THEN_V(f, lhs, parse_pattern, ~PAT_APPLY);
     THEN_TOKEN_(f, T_LARROW);
     THEN_V(f, rhs, parse_expr, EXPR_ALL);
     THEN_TOKEN_(f, T_SEMI);
